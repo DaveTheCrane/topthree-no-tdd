@@ -1,0 +1,11 @@
+playerId,displayName,gameId,gameName,hoursPlayed,score
+ALICE-1001,Alice,G-001,SpaceRacer,20,90
+ALICE-1001,Alice,G-002,DragonQuest,15,80
+BOB-1002,Bob,G-001,SpaceRacer,18,85
+BOB-1002,Bob,G-002,DragonQuest,12,75
+CAROL-1003,Carol,G-001,SpaceRacer,10,70
+CAROL-1003,Carol,G-002,DragonQuest,8,60
+DAVE-1004,Dave,G-001,SpaceRacer,14,80
+DAVE-1004,Dave,G-002,DragonQuest,6,50
+EVE-1005,Eve,G-001,SpaceRacer,9,60
+EVE-1005,Eve,G-002,DragonQuest,5,50
