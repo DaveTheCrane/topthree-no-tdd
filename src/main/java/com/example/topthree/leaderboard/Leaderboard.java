@@ -49,6 +49,53 @@ public final class Leaderboard {
     }
 
     public List<RankedEntry> topThree() {
-        return Collections.emptyList();
+        // 1. Sort aggregates by descending totalScore
+        List<PlayerAggregate> sorted = aggregates.values().stream()
+                .sorted((a, b) -> Integer.compare(b.totalScore(), a.totalScore()))
+                .toList();
+
+        if (sorted.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        // 2. Assign 1-based ranks (tied players share the same rank)
+        //    Include all players whose rank <= 3
+        List<PlayerAggregate> included = new java.util.ArrayList<>();
+        int rank = 0;
+        int prevScore = Integer.MAX_VALUE;
+        int currentRank = 0;
+        for (PlayerAggregate agg : sorted) {
+            rank++;
+            if (agg.totalScore() != prevScore) {
+                currentRank = rank;
+                prevScore = agg.totalScore();
+            }
+            if (currentRank > 3) {
+                break;
+            }
+            included.add(agg);
+        }
+
+        // 3. Assign ranks and determine isTied
+        //    isTied = true iff at least one other entry in the result shares the same totalScore
+        List<RankedEntry> result = new java.util.ArrayList<>();
+        int r = 0;
+        int prev = Integer.MAX_VALUE;
+        int assignedRank = 0;
+        for (int i = 0; i < included.size(); i++) {
+            r++;
+            PlayerAggregate agg = included.get(i);
+            if (agg.totalScore() != prev) {
+                assignedRank = r;
+                prev = agg.totalScore();
+            }
+            // Count how many entries share this totalScore in the included list
+            final int score = agg.totalScore();
+            long sameScoreCount = included.stream().filter(a -> a.totalScore() == score).count();
+            boolean isTied = sameScoreCount > 1;
+            result.add(new RankedEntry(agg.player(), agg.totalScore(), assignedRank, isTied));
+        }
+
+        return Collections.unmodifiableList(result);
     }
 }
