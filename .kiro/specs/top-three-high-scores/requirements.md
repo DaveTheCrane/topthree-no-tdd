@@ -41,7 +41,7 @@ A Java application that reads an offline CSV file produced by a weekly batch job
 #### Acceptance Criteria
 
 1. WHEN a list of `GameRecord` objects is provided, THE Leaderboard SHALL aggregate scores by summing the score values for all records sharing the same player ID.
-2. THE Leaderboard SHALL retain the display name associated with each player ID; WHERE a player ID appears in multiple records, THE Leaderboard SHALL use the display name from the first occurrence.
+2. THE Leaderboard SHALL retain the display name associated with each player ID; WHERE a player ID appears in multiple records, THE Leaderboard SHALL use the display name from the last occurrence.
 3. THE Leaderboard SHALL store the aggregated total as an integer.
 
 ---
