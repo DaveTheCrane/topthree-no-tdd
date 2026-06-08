@@ -20,7 +20,7 @@ Seven incremental commits build the solution from scaffold to wired application.
   - [x] 1.5 Verify the project compiles (`mvn compile`) and commit: `"chore: project scaffold"`
     - _Requirements: 5.1_
 
-- [ ] 2. Domain model — Player, Game, Score, GameRecord, RankedEntry records; Leaderboard skeleton; commit
+- [x] 2. Domain model — Player, Game, Score, GameRecord, RankedEntry records; Leaderboard skeleton; commit
   - [x] 2.1 Create `Player.java` as a Java record with fields `String id` and `String displayName`
     - _Requirements: 1.2_
   - [x] 2.2 Create `Game.java` as a Java record with fields `String id` and `String displayName`
@@ -33,21 +33,21 @@ Seven incremental commits build the solution from scaffold to wired application.
     - _Requirements: 3.1, 3.4, 3.6_
   - [x] 2.6 Create `Leaderboard.java` with a private `LinkedHashMap<String, PlayerAggregate>` field, a private `record PlayerAggregate(Player player, int totalScore)`, a static factory `from(List<GameRecord>)` stub (returns empty instance), and a `topThree()` stub (returns empty list)
     - _Requirements: 2.1, 3.6_
-  - [-] 2.7 Verify the project compiles and commit: `"feat: domain model value objects and Leaderboard skeleton"`
+  - [x] 2.7 Verify the project compiles and commit: `"feat: domain model value objects and Leaderboard skeleton"`
     - _Requirements: 2.1, 3.6_
 
 - [ ] 3. CsvParser implementation + JUnit 5 unit tests; commit
-  - [~] 3.1 Create `CsvParser.java`; implement `splitFields(String line)` using `String.split(",", -1)` (stdlib only)
+  - [x] 3.1 Create `CsvParser.java`; implement `splitFields(String line)` using `String.split(",", -1)` (stdlib only)
     - _Requirements: 5.1_
-  - [~] 3.2 Implement `isHeaderLine(String line)` — returns `true` when the first field does NOT match the pattern `[A-Z0-9]+-[0-9]+`
+  - [x] 3.2 Implement `isHeaderLine(String line)` — returns `true` when the first field does NOT match the pattern `[A-Z0-9]+-[0-9]+`
     - _Requirements: 1.1_
-  - [~] 3.3 Implement `parseLine(String line, int lineNumber)` — validates field count (throws `IllegalArgumentException` with message `"Malformed line (expected 6 fields, got N): <line>"` when count ≠ 6), parses integers for hoursPlayed and score (throws `"Invalid integer in field '<fieldName>' on line: <line>"`), constructs `Score` (propagates its range exception), and returns a `GameRecord`
+  - [x] 3.3 Implement `parseLine(String line, int lineNumber)` — validates field count (throws `IllegalArgumentException` with message `"Malformed line (expected 6 fields, got N): <line>"` when count ≠ 6), parses integers for hoursPlayed and score (throws `"Invalid integer in field '<fieldName>' on line: <line>"`), constructs `Score` (propagates its range exception), and returns a `GameRecord`
     - _Requirements: 1.2, 1.3, 1.4, 1.5_
-  - [~] 3.4 Implement `parse(List<String> lines)` — skips header if detected, tracks seen `(playerId, gameId)` pairs and throws `"Duplicate (playerId, gameId) pair: (<id>, <gameId>)"` on collision, returns an unmodifiable `List<GameRecord>`
+  - [x] 3.4 Implement `parse(List<String> lines)` — skips header if detected, tracks seen `(playerId, gameId)` pairs and throws `"Duplicate (playerId, gameId) pair: (<id>, <gameId>)"` on collision, returns an unmodifiable `List<GameRecord>`
     - _Requirements: 1.1, 1.6_
-  - [~] 3.5 Implement `format(GameRecord record)` — returns `player.id,player.displayName,game.id,game.displayName,hoursPlayed,score.value` as a comma-joined string
+  - [x] 3.5 Implement `format(GameRecord record)` — returns `player.id,player.displayName,game.id,game.displayName,hoursPlayed,score.value` as a comma-joined string
     - _Requirements: 4.1_
-  - [~] 3.6 Create `CsvParserTest.java` (JUnit 5) with unit tests:
+  - [x] 3.6 Create `CsvParserTest.java` (JUnit 5) with unit tests:
     - Parse well-formed CSV with a header row → correct record count and field values
     - Parse CSV without a header row → all lines parsed
     - Field count < 6 → `IllegalArgumentException`
@@ -58,7 +58,7 @@ Seven incremental commits build the solution from scaffold to wired application.
     - Score = 101 → `IllegalArgumentException`
     - Duplicate `(playerId, gameId)` → `IllegalArgumentException`
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
-  - [~] 3.7 Run `mvn test -pl . -Dtest=CsvParserTest` and confirm all tests pass; commit: `"feat: CsvParser implementation and unit tests"`
+  - [-] 3.7 Run `mvn test -pl . -Dtest=CsvParserTest` and confirm all tests pass; commit: `"feat: CsvParser implementation and unit tests"`
     - _Requirements: 1.1–1.6_
 
 - [ ] 4. Leaderboard aggregation implementation + unit tests; commit
