@@ -36,7 +36,7 @@ Seven incremental commits build the solution from scaffold to wired application.
   - [x] 2.7 Verify the project compiles and commit: `"feat: domain model value objects and Leaderboard skeleton"`
     - _Requirements: 2.1, 3.6_
 
-- [ ] 3. CsvParser implementation + JUnit 5 unit tests; commit
+- [x] 3. CsvParser implementation + JUnit 5 unit tests; commit
   - [x] 3.1 Create `CsvParser.java`; implement `splitFields(String line)` using `String.split(",", -1)` (stdlib only)
     - _Requirements: 5.1_
   - [x] 3.2 Implement `isHeaderLine(String line)` — returns `true` when the first field does NOT match the pattern `[A-Z0-9]+-[0-9]+`
@@ -58,19 +58,19 @@ Seven incremental commits build the solution from scaffold to wired application.
     - Score = 101 → `IllegalArgumentException`
     - Duplicate `(playerId, gameId)` → `IllegalArgumentException`
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6_
-  - [-] 3.7 Run `mvn test -pl . -Dtest=CsvParserTest` and confirm all tests pass; commit: `"feat: CsvParser implementation and unit tests"`
+  - [x] 3.7 Run `mvn test -pl . -Dtest=CsvParserTest` and confirm all tests pass; commit: `"feat: CsvParser implementation and unit tests"`
     - _Requirements: 1.1–1.6_
 
 - [ ] 4. Leaderboard aggregation implementation + unit tests; commit
-  - [~] 4.1 Implement `Leaderboard.from(List<GameRecord> records)` — iterate records, accumulate `totalScore` per `playerId` in the `LinkedHashMap`, retain display name from first occurrence
+  - [x] 4.1 Implement `Leaderboard.from(List<GameRecord> records)` — iterate records, accumulate `totalScore` per `playerId` in the `LinkedHashMap`, retain display name from first occurrence
     - _Requirements: 2.1, 2.2, 2.3_
-  - [~] 4.2 Create `LeaderboardTest.java` (JUnit 5) with unit tests for aggregation:
+  - [x] 4.2 Create `LeaderboardTest.java` (JUnit 5) with unit tests for aggregation:
     - Single record → totalScore equals that record's score value
     - Two records for same player → totalScore equals sum of both scores
     - Two records for different players → two separate aggregates with correct totals
     - Display name taken from first occurrence when player appears with different names
     - _Requirements: 2.1, 2.2, 2.3_
-  - [~] 4.3 Run `mvn test -Dtest=LeaderboardTest` and confirm aggregation tests pass; commit: `"feat: Leaderboard aggregation implementation and unit tests"`
+  - [-] 4.3 Run `mvn test -Dtest=LeaderboardTest` and confirm aggregation tests pass; commit: `"feat: Leaderboard aggregation implementation and unit tests"`
     - _Requirements: 2.1–2.3_
 
 - [ ] 5. Leaderboard top-three / tie-surfacing implementation + unit tests; commit

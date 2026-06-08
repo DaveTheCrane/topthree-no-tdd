@@ -28,7 +28,15 @@ public final class Leaderboard {
      * @return a new Leaderboard instance
      */
     public static Leaderboard from(List<GameRecord> records) {
-        return new Leaderboard(new LinkedHashMap<>());
+        LinkedHashMap<String, PlayerAggregate> aggregates = new LinkedHashMap<>();
+        for (GameRecord record : records) {
+            String playerId = record.player().id();
+            aggregates.merge(playerId,
+                new PlayerAggregate(record.player(), record.score().value()),
+                (existing, incoming) -> new PlayerAggregate(existing.player(), existing.totalScore() + incoming.totalScore())
+            );
+        }
+        return new Leaderboard(aggregates);
     }
 
     /**
@@ -39,5 +47,22 @@ public final class Leaderboard {
      */
     public List<RankedEntry> topThree() {
         return List.of();
+    }
+
+    // Package-private for testing aggregation before topThree() is fully implemented
+    int getPlayerScore(String playerId) {
+        PlayerAggregate agg = aggregates.get(playerId);
+        return agg != null ? agg.totalScore() : -1;
+    }
+
+    // Package-private for testing aggregation before topThree() is fully implemented
+    String getPlayerDisplayName(String playerId) {
+        PlayerAggregate agg = aggregates.get(playerId);
+        return agg != null ? agg.player().displayName() : null;
+    }
+
+    // Package-private for testing — returns the number of aggregated players
+    int playerCount() {
+        return aggregates.size();
     }
 }
