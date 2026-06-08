@@ -1,0 +1,16 @@
+playerId,displayName,gameId,gameDisplayName,hoursPlayed,score
+AB123-001,Alice,G-001,SpaceInvaders,12,85
+AB123-001,Alice,G-002,Tetris,5,72
+AB123-001,Alice,G-003,Pacman,8,23
+CD456-002,Bob,G-001,SpaceInvaders,20,90
+CD456-002,Bob,G-002,Tetris,14,68
+CD456-002,Bob,G-003,Pacman,6,22
+EF789-003,Carol,G-001,SpaceInvaders,15,70
+EF789-003,Carol,G-002,Tetris,10,55
+EF789-003,Carol,G-003,Pacman,9,30
+GH012-004,Dave,G-001,SpaceInvaders,7,62
+GH012-004,Dave,G-002,Tetris,11,48
+GH012-004,Dave,G-003,Pacman,4,45
+IJ345-005,Eve,G-001,SpaceInvaders,18,50
+IJ345-005,Eve,G-002,Tetris,3,42
+IJ345-005,Eve,G-003,Pacman,12,38

@@ -94,7 +94,7 @@ Seven incremental commits build the solution from scaffold to wired application.
   - [x] 5.3 Run `mvn test -Dtest=LeaderboardTest` and confirm all tests pass; commit: `"feat: Leaderboard top-three and tie-surfacing implementation and unit tests"`
     - _Requirements: 3.1–3.6_
 
-- [ ] 6. Property-based tests using jqwik (all 9 properties from the design); commit
+- [x] 6. Property-based tests using jqwik (all 9 properties from the design); commit
   - [x] 6.1 Create `CsvParserPropertyTest.java`; add jqwik `@Property(tries = 100)` test for **Property 1: Round-Trip Parsing** — generate valid `GameRecord` objects, format with `CsvParser.format()`, re-parse with `CsvParser.parse()`, assert equality
     - Comment: `// Feature: top-three-high-scores, Property 1: Round-Trip Parsing`
     - _Requirements: 1.1, 1.2, 4.1_
@@ -122,17 +122,17 @@ Seven incremental commits build the solution from scaffold to wired application.
   - [x] 6.9 Add `@Property` test for **Property 8: Tie Inclusion and isTied Flag Correctness** — generate leaderboards with deliberate score ties at rank boundaries, assert all tied players are included and `isTied` is `true` iff at least one other entry shares the same `totalScore` and `rank`
     - Comment: `// Feature: top-three-high-scores, Property 8: Tie Inclusion and isTied Flag Correctness`
     - _Requirements: 3.3, 3.4_
-  - [-] 6.10 Run `mvn test` (all tests) and confirm the full suite passes; commit: `"test: property-based tests for all 9 correctness properties"`
+  - [x] 6.10 Run `mvn test` (all tests) and confirm the full suite passes; commit: `"test: property-based tests for all 9 correctness properties"`
     - _Requirements: 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.2_
 
 - [ ] 7. Integration wiring in Main + end-to-end smoke test; commit
-  - [~] 7.1 Implement `Main.main(String[] args)` — read all lines from `args[0]` using `Files.readAllLines`, parse with `CsvParser`, build `Leaderboard`, call `topThree()`, print each `RankedEntry` to stdout; catch `IllegalArgumentException`, print a user-friendly error, and exit with code 1
+  - [x] 7.1 Implement `Main.main(String[] args)` — read all lines from `args[0]` using `Files.readAllLines`, parse with `CsvParser`, build `Leaderboard`, call `topThree()`, print each `RankedEntry` to stdout; catch `IllegalArgumentException`, print a user-friendly error, and exit with code 1
     - _Requirements: 1.1, 2.1, 3.1, 3.6_
-  - [~] 7.2 Create a sample CSV fixture file `src/test/resources/sample.csv` containing at least five players across multiple games, including one tie scenario
+  - [x] 7.2 Create a sample CSV fixture file `src/test/resources/sample.csv` containing at least five players across multiple games, including one tie scenario
     - _Requirements: 1.1, 3.3_
-  - [~] 7.3 Add an end-to-end smoke test in a new `MainIntegrationTest.java` (JUnit 5) that invokes `Leaderboard.from(new CsvParser().parse(...))` on the fixture, asserts the result list is non-empty, the first entry has rank 1, and all `isTied` flags are consistent
+  - [x] 7.3 Add an end-to-end smoke test in a new `MainIntegrationTest.java` (JUnit 5) that invokes `Leaderboard.from(new CsvParser().parse(...))` on the fixture, asserts the result list is non-empty, the first entry has rank 1, and all `isTied` flags are consistent
     - _Requirements: 3.1, 3.3, 3.4, 3.6_
-  - [~] 7.4 Run `mvn test` and confirm the full suite (unit + property + integration) passes; commit: `"feat: integration wiring in Main and end-to-end smoke test"`
+  - [-] 7.4 Run `mvn test` and confirm the full suite (unit + property + integration) passes; commit: `"feat: integration wiring in Main and end-to-end smoke test"`
     - _Requirements: 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.2_
 
 - [~] 8. Final checkpoint — Ensure all tests pass
