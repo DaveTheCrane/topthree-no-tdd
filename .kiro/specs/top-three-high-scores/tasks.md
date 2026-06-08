@@ -8,7 +8,7 @@ Seven incremental commits build the solution from scaffold to wired application.
 
 ## Tasks
 
-- [ ] 1. Project scaffold — Maven pom.xml, package structure, empty Main, git init + first commit
+- [x] 1. Project scaffold — Maven pom.xml, package structure, empty Main, git init + first commit
   - [x] 1.1 Initialise a local git repository (`git init`) and create `.gitignore` for Maven targets
     - _Requirements: 5.1, 5.2_
   - [x] 1.2 Create `pom.xml` with Java 17+, JUnit 5 (`junit-jupiter`), and jqwik (`net.jqwik:jqwik`) in `test` scope; no runtime dependencies beyond the JDK
@@ -17,23 +17,23 @@ Seven incremental commits build the solution from scaffold to wired application.
     - _Requirements: 5.1_
   - [x] 1.4 Create an empty `Main.java` with a `main` method stub that prints `"Not yet implemented"`
     - _Requirements: 5.1_
-  - [-] 1.5 Verify the project compiles (`mvn compile`) and commit: `"chore: project scaffold"`
+  - [x] 1.5 Verify the project compiles (`mvn compile`) and commit: `"chore: project scaffold"`
     - _Requirements: 5.1_
 
 - [ ] 2. Domain model — Player, Game, Score, GameRecord, RankedEntry records; Leaderboard skeleton; commit
-  - [~] 2.1 Create `Player.java` as a Java record with fields `String id` and `String displayName`
+  - [x] 2.1 Create `Player.java` as a Java record with fields `String id` and `String displayName`
     - _Requirements: 1.2_
-  - [~] 2.2 Create `Game.java` as a Java record with fields `String id` and `String displayName`
+  - [x] 2.2 Create `Game.java` as a Java record with fields `String id` and `String displayName`
     - _Requirements: 1.2_
-  - [~] 2.3 Create `Score.java` as a Java record with field `int value`; add a compact constructor that throws `IllegalArgumentException` when `value < 1 || value > 100`
+  - [x] 2.3 Create `Score.java` as a Java record with field `int value`; add a compact constructor that throws `IllegalArgumentException` when `value < 1 || value > 100`
     - _Requirements: 1.5_
-  - [~] 2.4 Create `GameRecord.java` as a Java record with fields `Player player`, `Game game`, `int hoursPlayed`, `Score score`
+  - [x] 2.4 Create `GameRecord.java` as a Java record with fields `Player player`, `Game game`, `int hoursPlayed`, `Score score`
     - _Requirements: 1.2_
-  - [~] 2.5 Create `RankedEntry.java` as a Java record with fields `Player player`, `int totalScore`, `int rank`, `boolean isTied`
+  - [x] 2.5 Create `RankedEntry.java` as a Java record with fields `Player player`, `int totalScore`, `int rank`, `boolean isTied`
     - _Requirements: 3.1, 3.4, 3.6_
-  - [~] 2.6 Create `Leaderboard.java` with a private `LinkedHashMap<String, PlayerAggregate>` field, a private `record PlayerAggregate(Player player, int totalScore)`, a static factory `from(List<GameRecord>)` stub (returns empty instance), and a `topThree()` stub (returns empty list)
+  - [x] 2.6 Create `Leaderboard.java` with a private `LinkedHashMap<String, PlayerAggregate>` field, a private `record PlayerAggregate(Player player, int totalScore)`, a static factory `from(List<GameRecord>)` stub (returns empty instance), and a `topThree()` stub (returns empty list)
     - _Requirements: 2.1, 3.6_
-  - [~] 2.7 Verify the project compiles and commit: `"feat: domain model value objects and Leaderboard skeleton"`
+  - [-] 2.7 Verify the project compiles and commit: `"feat: domain model value objects and Leaderboard skeleton"`
     - _Requirements: 2.1, 3.6_
 
 - [ ] 3. CsvParser implementation + JUnit 5 unit tests; commit
