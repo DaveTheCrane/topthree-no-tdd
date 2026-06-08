@@ -61,7 +61,7 @@ Seven incremental commits build the solution from scaffold to wired application.
   - [x] 3.7 Run `mvn test -pl . -Dtest=CsvParserTest` and confirm all tests pass; commit: `"feat: CsvParser implementation and unit tests"`
     - _Requirements: 1.1–1.6_
 
-- [ ] 4. Leaderboard aggregation implementation + unit tests; commit
+- [x] 4. Leaderboard aggregation implementation + unit tests; commit
   - [x] 4.1 Implement `Leaderboard.from(List<GameRecord> records)` — iterate records, accumulate `totalScore` per `playerId` in the `LinkedHashMap`, retain display name from first occurrence
     - _Requirements: 2.1, 2.2, 2.3_
   - [x] 4.2 Create `LeaderboardTest.java` (JUnit 5) with unit tests for aggregation:
@@ -70,18 +70,18 @@ Seven incremental commits build the solution from scaffold to wired application.
     - Two records for different players → two separate aggregates with correct totals
     - Display name taken from first occurrence when player appears with different names
     - _Requirements: 2.1, 2.2, 2.3_
-  - [-] 4.3 Run `mvn test -Dtest=LeaderboardTest` and confirm aggregation tests pass; commit: `"feat: Leaderboard aggregation implementation and unit tests"`
+  - [x] 4.3 Run `mvn test -Dtest=LeaderboardTest` and confirm aggregation tests pass; commit: `"feat: Leaderboard aggregation implementation and unit tests"`
     - _Requirements: 2.1–2.3_
 
 - [ ] 5. Leaderboard top-three / tie-surfacing implementation + unit tests; commit
-  - [~] 5.1 Implement `Leaderboard.topThree()`:
+  - [x] 5.1 Implement `Leaderboard.topThree()`:
     - Sort aggregates by descending `totalScore`
     - Assign 1-based ranks (tied players share the same rank)
     - Include all players whose rank ≤ 3 (boundary tie inclusion)
     - Set `isTied = true` on every `RankedEntry` that shares its `totalScore` and `rank` with at least one other entry in the result
     - Return an unmodifiable `List<RankedEntry>` ordered by descending `totalScore`
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
-  - [~] 5.2 Extend `LeaderboardTest.java` with unit tests for `topThree()`:
+  - [x] 5.2 Extend `LeaderboardTest.java` with unit tests for `topThree()`:
     - 0 players → empty list
     - 1 player → list of one entry, rank = 1, `isTied = false`
     - 2 players, distinct scores → two entries, correct ranks, `isTied = false`
@@ -91,7 +91,7 @@ Seven incremental commits build the solution from scaffold to wired application.
     - Tie at rank 1 (all players share same score) → all included, all `isTied = true`
     - No secondary sort applied (ordering among tied entries is unspecified)
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
-  - [~] 5.3 Run `mvn test -Dtest=LeaderboardTest` and confirm all tests pass; commit: `"feat: Leaderboard top-three and tie-surfacing implementation and unit tests"`
+  - [-] 5.3 Run `mvn test -Dtest=LeaderboardTest` and confirm all tests pass; commit: `"feat: Leaderboard top-three and tie-surfacing implementation and unit tests"`
     - _Requirements: 3.1–3.6_
 
 - [ ] 6. Property-based tests using jqwik (all 9 properties from the design); commit

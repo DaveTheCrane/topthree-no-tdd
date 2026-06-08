@@ -4,6 +4,8 @@ import com.example.topthree.model.GameRecord;
 import com.example.topthree.model.Player;
 import com.example.topthree.model.RankedEntry;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 
@@ -46,7 +48,43 @@ public final class Leaderboard {
      * @return ordered list of ranked entries
      */
     public List<RankedEntry> topThree() {
-        return List.of();
+        if (aggregates.isEmpty()) {
+            return List.of();
+        }
+
+        // Sort by descending totalScore
+        List<PlayerAggregate> sorted = aggregates.values().stream()
+            .sorted((a, b) -> Integer.compare(b.totalScore(), a.totalScore()))
+            .toList();
+
+        // Assign ranks and determine which entries to include (rank <= 3)
+        List<RankedEntry> result = new ArrayList<>();
+        int rank = 1;
+        for (int i = 0; i < sorted.size(); i++) {
+            // If not the first entry and score differs from previous, update rank
+            if (i > 0 && sorted.get(i).totalScore() != sorted.get(i - 1).totalScore()) {
+                rank = i + 1;
+            }
+            if (rank > 3) break;
+            result.add(new RankedEntry(sorted.get(i).player(), sorted.get(i).totalScore(), rank, false));
+        }
+
+        // Set isTied flag: true if another entry shares same rank and totalScore
+        for (int i = 0; i < result.size(); i++) {
+            boolean tied = false;
+            for (int j = 0; j < result.size(); j++) {
+                if (i != j && result.get(i).rank() == result.get(j).rank()
+                    && result.get(i).totalScore() == result.get(j).totalScore()) {
+                    tied = true;
+                    break;
+                }
+            }
+            if (tied) {
+                result.set(i, new RankedEntry(result.get(i).player(), result.get(i).totalScore(), result.get(i).rank(), true));
+            }
+        }
+
+        return Collections.unmodifiableList(result);
     }
 
     // Package-private for testing aggregation before topThree() is fully implemented
