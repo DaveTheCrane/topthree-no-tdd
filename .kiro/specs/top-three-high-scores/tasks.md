@@ -73,7 +73,7 @@ Seven incremental commits build the solution from scaffold to wired application.
   - [x] 4.3 Run `mvn test -Dtest=LeaderboardTest` and confirm aggregation tests pass; commit: `"feat: Leaderboard aggregation implementation and unit tests"`
     - _Requirements: 2.1–2.3_
 
-- [ ] 5. Leaderboard top-three / tie-surfacing implementation + unit tests; commit
+- [x] 5. Leaderboard top-three / tie-surfacing implementation + unit tests; commit
   - [x] 5.1 Implement `Leaderboard.topThree()`:
     - Sort aggregates by descending `totalScore`
     - Assign 1-based ranks (tied players share the same rank)
@@ -91,38 +91,38 @@ Seven incremental commits build the solution from scaffold to wired application.
     - Tie at rank 1 (all players share same score) → all included, all `isTied = true`
     - No secondary sort applied (ordering among tied entries is unspecified)
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
-  - [-] 5.3 Run `mvn test -Dtest=LeaderboardTest` and confirm all tests pass; commit: `"feat: Leaderboard top-three and tie-surfacing implementation and unit tests"`
+  - [x] 5.3 Run `mvn test -Dtest=LeaderboardTest` and confirm all tests pass; commit: `"feat: Leaderboard top-three and tie-surfacing implementation and unit tests"`
     - _Requirements: 3.1–3.6_
 
 - [ ] 6. Property-based tests using jqwik (all 9 properties from the design); commit
-  - [~] 6.1 Create `CsvParserPropertyTest.java`; add jqwik `@Property(tries = 100)` test for **Property 1: Round-Trip Parsing** — generate valid `GameRecord` objects, format with `CsvParser.format()`, re-parse with `CsvParser.parse()`, assert equality
+  - [x] 6.1 Create `CsvParserPropertyTest.java`; add jqwik `@Property(tries = 100)` test for **Property 1: Round-Trip Parsing** — generate valid `GameRecord` objects, format with `CsvParser.format()`, re-parse with `CsvParser.parse()`, assert equality
     - Comment: `// Feature: top-three-high-scores, Property 1: Round-Trip Parsing`
     - _Requirements: 1.1, 1.2, 4.1_
-  - [~] 6.2 Add `@Property` test for **Property 2: Wrong Field Count Throws** — generate CSV lines with field count ≠ 6 (e.g. 0–5 or 7–12 fields), assert `IllegalArgumentException` is thrown
+  - [x] 6.2 Add `@Property` test for **Property 2: Wrong Field Count Throws** — generate CSV lines with field count ≠ 6 (e.g. 0–5 or 7–12 fields), assert `IllegalArgumentException` is thrown
     - Comment: `// Feature: top-three-high-scores, Property 2: Wrong Field Count Throws`
     - _Requirements: 1.3_
-  - [~] 6.3 Add `@Property` test for **Property 3: Non-Integer or Out-of-Range Field Throws** — generate otherwise well-formed 6-field lines with a non-integer or out-of-range hours/score field, assert `IllegalArgumentException`; cover score = 0, score = 101, `Integer.MIN_VALUE`, non-numeric strings
+  - [x] 6.3 Add `@Property` test for **Property 3: Non-Integer or Out-of-Range Field Throws** — generate otherwise well-formed 6-field lines with a non-integer or out-of-range hours/score field, assert `IllegalArgumentException`; cover score = 0, score = 101, `Integer.MIN_VALUE`, non-numeric strings
     - Comment: `// Feature: top-three-high-scores, Property 3: Non-Integer or Out-of-Range Field Throws`
     - _Requirements: 1.4, 1.5_
-  - [~] 6.4 Add `@Property` test for **Property 4: Duplicate (playerId, gameId) Throws** — generate a list of valid lines containing at least two lines with the same `(playerId, gameId)` pair, assert `IllegalArgumentException`
+  - [x] 6.4 Add `@Property` test for **Property 4: Duplicate (playerId, gameId) Throws** — generate a list of valid lines containing at least two lines with the same `(playerId, gameId)` pair, assert `IllegalArgumentException`
     - Comment: `// Feature: top-three-high-scores, Property 4: Duplicate (playerId, gameId) Throws`
     - _Requirements: 1.6_
-  - [~] 6.5 Add `@Property` test for **Property 9: Whitespace Preservation** — generate CSV lines whose field values contain leading/trailing whitespace, parse them, assert the whitespace is preserved in the resulting `GameRecord` fields
+  - [x] 6.5 Add `@Property` test for **Property 9: Whitespace Preservation** — generate CSV lines whose field values contain leading/trailing whitespace, parse them, assert the whitespace is preserved in the resulting `GameRecord` fields
     - Comment: `// Feature: top-three-high-scores, Property 9: Whitespace Preservation`
     - _Requirements: 4.2_
-  - [~] 6.6 Create `LeaderboardPropertyTest.java`; add `@Property(tries = 100)` test for **Property 5: Aggregation Sum Invariant** — generate arbitrary lists of `GameRecord` objects, build a `Leaderboard`, assert each player's `totalScore` equals the arithmetic sum of their individual `score.value()` fields
+  - [x] 6.6 Create `LeaderboardPropertyTest.java`; add `@Property(tries = 100)` test for **Property 5: Aggregation Sum Invariant** — generate arbitrary lists of `GameRecord` objects, build a `Leaderboard`, assert each player's `totalScore` equals the arithmetic sum of their individual `score.value()` fields
     - Comment: `// Feature: top-three-high-scores, Property 5: Aggregation Sum Invariant`
     - _Requirements: 2.1_
-  - [~] 6.7 Add `@Property` test for **Property 6: First-Occurrence Display Name** — generate lists where a player ID appears multiple times with differing display names, assert the `RankedEntry` carries the display name from the first record
+  - [x] 6.7 Add `@Property` test for **Property 6: First-Occurrence Display Name** — generate lists where a player ID appears multiple times with differing display names, assert the `RankedEntry` carries the display name from the first record
     - Comment: `// Feature: top-three-high-scores, Property 6: First-Occurrence Display Name`
     - _Requirements: 2.2_
-  - [~] 6.8 Add `@Property` test for **Property 7: Result Is Ordered by Descending Total Score** — generate arbitrary player aggregates, call `topThree()`, assert every adjacent pair satisfies `entries.get(i).totalScore() >= entries.get(i+1).totalScore()`; also verify the fewer-than-three edge case
+  - [x] 6.8 Add `@Property` test for **Property 7: Result Is Ordered by Descending Total Score** — generate arbitrary player aggregates, call `topThree()`, assert every adjacent pair satisfies `entries.get(i).totalScore() >= entries.get(i+1).totalScore()`; also verify the fewer-than-three edge case
     - Comment: `// Feature: top-three-high-scores, Property 7: Result Is Ordered by Descending Total Score`
     - _Requirements: 3.1, 3.2, 3.6_
-  - [~] 6.9 Add `@Property` test for **Property 8: Tie Inclusion and isTied Flag Correctness** — generate leaderboards with deliberate score ties at rank boundaries, assert all tied players are included and `isTied` is `true` iff at least one other entry shares the same `totalScore` and `rank`
+  - [x] 6.9 Add `@Property` test for **Property 8: Tie Inclusion and isTied Flag Correctness** — generate leaderboards with deliberate score ties at rank boundaries, assert all tied players are included and `isTied` is `true` iff at least one other entry shares the same `totalScore` and `rank`
     - Comment: `// Feature: top-three-high-scores, Property 8: Tie Inclusion and isTied Flag Correctness`
     - _Requirements: 3.3, 3.4_
-  - [~] 6.10 Run `mvn test` (all tests) and confirm the full suite passes; commit: `"test: property-based tests for all 9 correctness properties"`
+  - [-] 6.10 Run `mvn test` (all tests) and confirm the full suite passes; commit: `"test: property-based tests for all 9 correctness properties"`
     - _Requirements: 1.1–1.6, 2.1–2.3, 3.1–3.6, 4.1–4.2_
 
 - [ ] 7. Integration wiring in Main + end-to-end smoke test; commit
